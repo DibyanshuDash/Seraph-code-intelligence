@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.seraph/
+.seraph_cache/
+*.egg-info/
+dist/
+build/
+experiments/runs/
+experiments/models/*.pkl
+experiments/*.log
+experiments/results/*_predictions/

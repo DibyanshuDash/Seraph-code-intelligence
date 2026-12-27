@@ -1,0 +1,1494 @@
+{
+  "schema_version": 1,
+  "repo": "/Users/akshithrajesh/Developer/seraph",
+  "commit": "79579390d39dc20011c9fbff83cdd284a51521db",
+  "tracked_worktree_dirty": true,
+  "cases_file": "/Users/akshithrajesh/Developer/seraph/experiments/repo_eval/seraph.jsonl",
+  "cases_sha256": "f37d736c32e8e4af010fab057c2c17fc5966d1c09998b75ee6daf14915ebc86f",
+  "seraph_source_sha256": "23e65cf28f10ea7e31eb49d295fb3dd754f58659901d1c1c622e870277b91ba4",
+  "case_count": 9,
+  "top_k": 10,
+  "python": "3.12.14",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "seraph_version": "0.1.0",
+  "runs": [
+    {
+      "config": "b1_bm25",
+      "config_sha256": "bc023128b895a50e41f6e093b5b2a41c07ee2a79162f640d038d0cde700976f6",
+      "config_values": {
+        "name": "b1_bm25",
+        "seed": 42,
+        "device": "auto",
+        "cache_dir": ".seraph_cache",
+        "cache_query_embeddings": true,
+        "allow_local_models": false,
+        "retrieval": {
+          "first_stage_k": 100,
+          "use_bm25": true,
+          "bm25_k1": 1.2,
+          "bm25_b": 0.9,
+          "bm25_stem": false,
+          "use_dense": false,
+          "dense_model": "qwen3-emb-0.6b",
+          "dense_fallback": null,
+          "fusion": "none",
+          "rrf_k": 60,
+          "fusion_norm": "minmax",
+          "static_weights": {
+            "lexical": 0.3,
+            "semantic": 0.7,
+            "structural": 0.0,
+            "graph": 0.0,
+            "evolution": 0.0
+          },
+          "use_reranker": false,
+          "reranker_model": "gemini-flash-lite-listwise",
+          "reranker_fallback": null,
+          "rerank_depth": 20,
+          "rerank_blend": 0.0,
+          "use_query_analyzer": false,
+          "analyzer": "rules",
+          "use_decomposition": false,
+          "adaptive_weights": "off",
+          "weight_model_path": null,
+          "use_structural": false,
+          "structural_model_path": null,
+          "use_graph_expansion": false,
+          "graph_hops": 1,
+          "graph_decay": 0.5,
+          "use_evolution": false,
+          "use_dedup": false,
+          "use_mmr": false,
+          "mmr_lambda": 0.7
+        },
+        "llm": {
+          "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+          "model": "gemini-3.5-flash-lite",
+          "api_key_env": "GEMINI_API_KEY",
+          "temperature": 0.0
+        }
+      },
+      "retrieval_mode": "BM25",
+      "metrics": {
+        "hit@1": 1.0,
+        "hit@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 0.936337404254139,
+        "noise@5": 0.6888888888888889,
+        "latency_p50_ms": 12.821583019103855,
+        "latency_p95_ms": 160.13006659341036,
+        "latency_mean_ms": 40.075675781635155
+      },
+      "per_query": [
+        {
+          "id": "intent-routing",
+          "query": "Where does search detect that the user explicitly wants tests or implementation code?",
+          "expected": [
+            {
+              "path": "src/seraph/service.py",
+              "symbols": [
+                "_search_intent",
+                "_apply_intent_ranking"
+              ]
+            }
+          ],
+          "metrics": {
+            "hit@1": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "noise@5": 0.8,
+            "first_relevant_rank": 1
+          },
+          "results": [
+            {
+              "path": "src/seraph/service.py",
+              "symbol": "_search_intent",
+              "kind": "function",
+              "lines": [
+                252,
+                258
+              ],
+              "score": 10.9057,
+              "retrieval_scores": {
+                "lexical": 10.905734062194824
+              }
+            },
+            {
+              "path": "tests/test_service.py",
+              "symbol": "test_change_context_keeps_search_evidence_when_compacting",
+              "kind": "function",
+              "lines": [
+                35,
+                69
+              ],
+              "score": 5.3538,
+              "retrieval_scores": {
+                "lexical": 5.353753089904785
+              }
+            },
+            {
+              "path": "tests/test_service.py",
+              "symbol": "test_explicit_search_intent_prioritizes_matching_results",
+              "kind": "function",
+              "lines": [
+                72,
+                84
+              ],
+              "score": 5.0805,
+              "retrieval_scores": {
+                "lexical": 5.080487251281738
+              }
+            },
+            {
+              "path": "tests/test_service.py",
+              "symbol": "test_explicit_search_intent_ranks_tests_and_implementations",
+              "kind": "function",
+              "lines": [
+                14,
+                23
+              ],
+              "score": 4.9581,
+              "retrieval_scores": {
+                "lexical": 4.958119869232178
+              }
+            },
+            {
+              "path": "src/seraph/graph/traversal.py",
+              "symbol": "wants_graph",
+              "kind": "function",
+              "lines": [
+                148,
+                149
+              ],
+              "score": 4.1971,
+              "retrieval_scores": {
+                "lexical": 4.197052001953125
+              }
+            },
+            {
+              "path": "tests/test_repo_eval.py",
+              "symbol": "test_repo_eval_matches_path_and_optional_symbol_labels",
+              "kind": "function",
+              "lines": [
+                4,
+                8
+              ],
+              "score": 3.9491,
+              "retrieval_scores": {
+                "lexical": 3.9491310119628906
+              }
+            },
+            {
+              "path": "tests/test_repo_eval.py",
+              "symbol": "test_repo_eval_scores_rank_and_noise",
+              "kind": "function",
+              "lines": [
+                11,
+                24
+              ],
+              "score": 3.9194,
+              "retrieval_scores": {
+                "lexical": 3.91935658454895
+              }
+            },
+            {
+              "path": "tests/test_lineage.py",
+              "symbol": "changes",
+              "kind": "function",
+              "lines": [
+                48,
+                50
+              ],
+              "score": 3.659,
+              "retrieval_scores": {
+                "lexical": 3.6589701175689697
+              }
+            },
+            {
+              "path": "src/seraph/server.py",
+              "symbol": "search_code",
+              "kind": "function",
+              "lines": [
+                64,
+                67
+              ],
+              "score": 3.5974,
+              "retrieval_scores": {
+                "lexical": 3.5973715782165527
+              }
+            },
+            {
+              "path": "src/seraph/cli.py",
+              "symbol": "_render",
+              "kind": "function",
+              "lines": [
+                14,
+                32
+              ],
+              "score": 3.3908,
+              "retrieval_scores": {
+                "lexical": 3.3907880783081055
+              }
+            }
+          ]
+        },
+        {
+          "id": "context-pack",
+          "query": "Where is task specific context assembled and compacted to fit a character budget?",
+          "expected": [
+            {
+              "path": "src/seraph/context_tools.py",
+              "symbols": [
+                "prepare_change_context"
+              ]
+            },
+            {
+              "path": "src/seraph/server.py",
+              "symbols": [
+                "prepare_change_context"
+              ]
+            }
+          ],
+          "metrics": {
+            "hit@1": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.9197207891481876,
+            "noise@5": 0.6,
+            "first_relevant_rank": 1
+          },
+          "results": [
+            {
+              "path": "src/seraph/server.py",
+              "symbol": "prepare_change_context",
+              "kind": "function",
+              "lines": [
+                160,
+                173
+              ],
+              "score": 5.4727,
+              "retrieval_scores": {
+                "lexical": 5.472650527954102
+              }
+            },
+            {
+              "path": "src/seraph/context_tools.py",
+              "symbol": "change_impact",
+              "kind": "function",
+              "lines": [
+                222,
+                229
+              ],
+              "score": 4.9109,
+              "retrieval_scores": {
+                "lexical": 4.910917282104492
+              }
+            },
+            {
+              "path": "src/seraph/context_tools.py",
+              "symbol": "prepare_change_context",
+              "kind": "function",
+              "lines": [
+                260,
+                449
+              ],
+              "score": 3.8695,
+              "retrieval_scores": {
+                "lexical": 3.8695099353790283
+              }
+            },
+            {
+              "path": "tests/test_lineage.py",
+              "symbol": "changes",
+              "kind": "function",
+              "lines": [
+                48,
+                50
+              ],
+              "score": 2.9017,
+              "retrieval_scores": {
+                "lexical": 2.901662826538086
+              }
+            },
+            {
+              "path": "src/seraph/retrieval/structural.py",
+              "symbol": "train_on_apps",
+              "kind": "function",
+              "lines": [
+                315,
+                329
+              ],
+              "score": 2.8257,
+              "retrieval_scores": {
+                "lexical": 2.825650453567505
+              }
+            },
+            {
+              "path": "src/seraph/evaluation/coir.py",
+              "symbol": "load_apps",
+              "kind": "function",
+              "lines": [
+                97,
+                117
+              ],
+              "score": 2.7783,
+              "retrieval_scores": {
+                "lexical": 2.778324842453003
+              }
+            },
+            {
+              "path": "src/seraph/backends/gemini.py",
+              "symbol": "GeminiEmbedder",
+              "kind": "class",
+              "lines": [
+                30,
+                86
+              ],
+              "score": 2.7344,
+              "retrieval_scores": {
+                "lexical": 2.7343804836273193
+              }
+            },
+            {
+              "path": "src/seraph/query/classifier.py",
+              "symbol": "LearnedClassifier",
+              "kind": "class",
+              "lines": [
+                49,
+                86
+              ],
+              "score": 2.6533,
+              "retrieval_scores": {
+                "lexical": 2.6533102989196777
+              }
+            },
+            {
+              "path": "src/seraph/cli.py",
+              "symbol": "_render",
+              "kind": "function",
+              "lines": [
+                14,
+                32
+              ],
+              "score": 2.6141,
+              "retrieval_scores": {
+                "lexical": 2.6140899658203125
+              }
+            },
+            {
+              "path": "src/seraph/evaluation/cli.py",
+              "symbol": "train_structural",
+              "kind": "function",
+              "lines": [
+                450,
+                457
+              ],
+              "score": 2.5304,
+              "retrieval_scores": {
+                "lexical": 2.5304408073425293
+              }
+            }
+          ]
+        },
+        {
+          "id": "worktree-snapshot",
+          "query": "How are uncommitted working tree files combined with the indexed Git revision?",
+          "expected": [
+            {
+              "path": "src/seraph/working_tree.py",
+              "symbols": [
+                "snapshot",
+                "WorktreeSnapshot"
+              ]
+            },
+            {
+              "path": "src/seraph/context_tools.py",
+              "symbols": [
+                "working_tree_status"
+              ]
+            },
+            {
+              "path": "src/seraph/server.py",
+              "symbols": [
+                "get_working_tree_status"
+              ]
+            }
+          ],
+          "metrics": {
+            "hit@1": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "noise@5": 0.4,
+            "first_relevant_rank": 1
+          },
+          "results": [
+            {
+              "path": "src/seraph/context_tools.py",
+              "symbol": "working_tree_status",
+              "kind": "function",
+              "lines": [
+                104,
+                113
+              ],
+              "score": 9.2965,
+              "retrieval_scores": {
+                "lexical": 9.296478271484375
+              }
+            },
+            {
+              "path": "src/seraph/server.py",
+              "symbol": "get_working_tree_status",
+              "kind": "function",
+              "lines": [
+                126,
+                130
+              ],
+              "score": 5.849,
+              "retrieval_scores": {
+                "lexical": 5.848979473114014
+              }
+            },
+            {
+              "path": "src/seraph/working_tree.py",
+              "symbol": "snapshot",
+              "kind": "function",
+              "lines": [
+                30,
+                74
+              ],
+              "score": 5.6217,
+              "retrieval_scores": {
+                "lexical": 5.621679782867432
+              }
+            },
+            {
+              "path": "tests/test_versioned_index.py",
+              "symbol": "test_reuses_nearest_indexed_ancestor_when_parent_is_not_indexed",
+              "kind": "function",
+              "lines": [
+                95,
+                114
+              ],
+              "score": 5.5335,
+              "retrieval_scores": {
+                "lexical": 5.533490180969238
+              }
+            },
+            {
+              "path": "src/seraph/server.py",
+              "symbol": "search_worktree",
+              "kind": "function",
+              "lines": [
+                133,
+                139
+              ],
+              "score": 5.2302,
+              "retrieval_scores": {
+                "lexical": 5.230234146118164
+              }
+            },
+            {
+              "path": "src/seraph/working_tree.py",
+              "symbol": "WorktreeSnapshot",
+              "kind": "class",
+              "lines": [
+                20,
+                27
+              ],
+              "score": 5.0377,
+              "retrieval_scores": {
+                "lexical": 5.037714958190918
+              }
+            },
+            {
+              "path": "src/seraph/server.py",
+              "symbol": "get_repo_map",
+              "kind": "function",
+              "lines": [
+                176,
+                247
+              ],
+              "score": 4.9407,
+              "retrieval_scores": {
+                "lexical": 4.940711975097656
+              }
+            },
+            {
+              "path": "tests/test_graph_builder.py",
+              "symbol": "commit_files",
+              "kind": "function",
+              "lines": [
+                19,
+                25
+              ],
+              "score": 4.4944,
+              "retrieval_scores": {
+                "lexical": 4.4943647384643555
+              }
+            },
+            {
+              "path": "src/seraph/smoke.py",
+              "symbol": "_commit",
+              "kind": "function",
+              "lines": [
+                32,
+                37
+              ],
+              "score": 4.4111,
+              "retrieval_scores": {
+                "lexical": 4.411050796508789
+              }
+            },
+            {
+              "path": "tests/test_compare.py",
+              "symbol": "commit",
+              "kind": "function",
+              "lines": [
+                22,
+                27
+              ],
+              "score": 4.3977,
+              "retrieval_scores": {
+                "lexical": 4.397732734680176
+              }
+            }
+          ]
+        },
+        {
+          "id": "version-comparison",
+          "query": "Where are symbols and dependency edges compared between two Git commits?",
+          "expected": [
+            {
+              "path": "src/seraph/service.py",
+              "symbols": [
+                "compare_versions"
+              ]
+            }
+          ],
+          "metrics": {
+            "hit@1": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "noise@5": 0.8,
+            "first_relevant_rank": 1
+          },
+          "results": [
+            {
+              "path": "src/seraph/service.py",
+              "symbol": "compare_versions",
+              "kind": "function",
+              "lines": [
+                191,
+                237
+              ],
+              "score": 9.1887,
+              "retrieval_scores": {
+                "lexical": 9.188671112060547
+              }
+            },
+            {
+              "path": "src/seraph/graph/traversal.py",
+              "symbol": "DependencyChain",
+              "kind": "class",
+              "lines": [
+                108,
+                112
+              ],
+              "score": 7.2165,
+              "retrieval_scores": {
+                "lexical": 7.216518878936768
+              }
+            },
+            {
+              "path": "src/seraph/graph/traversal.py",
+              "symbol": "find_dependencies",
+              "kind": "function",
+              "lines": [
+                122,
+                145
+              ],
+              "score": 6.2708,
+              "retrieval_scores": {
+                "lexical": 6.270752906799316
+              }
+            },
+            {
+              "path": "tests/test_compare.py",
+              "symbol": "test_compare_identical_versions_is_empty",
+              "kind": "function",
+              "lines": [
+                69,
+                76
+              ],
+              "score": 5.2796,
+              "retrieval_scores": {
+                "lexical": 5.279640197753906
+              }
+            },
+            {
+              "path": "tests/test_compare.py",
+              "symbol": "test_compare_versions_reports_symbols_dependencies_and_commits",
+              "kind": "function",
+              "lines": [
+                30,
+                66
+              ],
+              "score": 5.0193,
+              "retrieval_scores": {
+                "lexical": 5.019314765930176
+              }
+            },
+            {
+              "path": "src/seraph/service.py",
+              "symbol": "find_dependencies",
+              "kind": "function",
+              "lines": [
+                148,
+                178
+              ],
+              "score": 4.782,
+              "retrieval_scores": {
+                "lexical": 4.782001972198486
+              }
+            },
+            {
+              "path": "src/seraph/types.py",
+              "symbol": "ChangeSet",
+              "kind": "class",
+              "lines": [
+                107,
+                113
+              ],
+              "score": 4.648,
+              "retrieval_scores": {
+                "lexical": 4.647970199584961
+              }
+            },
+            {
+              "path": "src/seraph/index.py",
+              "symbol": "VersionedIndex",
+              "kind": "class",
+              "lines": [
+                287,
+                762
+              ],
+              "score": 4.3871,
+              "retrieval_scores": {
+                "lexical": 4.387119770050049
+              }
+            },
+            {
+              "path": "src/seraph/cli.py",
+              "symbol": "_render_compare",
+              "kind": "function",
+              "lines": [
+                67,
+                96
+              ],
+              "score": 4.3026,
+              "retrieval_scores": {
+                "lexical": 4.302565574645996
+              }
+            },
+            {
+              "path": "src/seraph/cli.py",
+              "symbol": "main",
+              "kind": "function",
+              "lines": [
+                99,
+                158
+              ],
+              "score": 4.1098,
+              "retrieval_scores": {
+                "lexical": 4.109789848327637
+              }
+            }
+          ]
+        },
+        {
+          "id": "dependency-traversal",
+          "query": "Find the implementation that walks the call, import, and inheritance graph from a symbol.",
+          "expected": [
+            {
+              "path": "src/seraph/graph/traversal.py",
+              "symbols": [
+                "find_dependencies"
+              ]
+            },
+            {
+              "path": "src/seraph/server.py",
+              "symbols": [
+                "find_dependencies"
+              ]
+            }
+          ],
+          "metrics": {
+            "hit@1": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.8503449055347546,
+            "noise@5": 0.6,
+            "first_relevant_rank": 1
+          },
+          "results": [
+            {
+              "path": "src/seraph/server.py",
+              "symbol": "find_dependencies",
+              "kind": "function",
+              "lines": [
+                92,
+                105
+              ],
+              "score": 8.8917,
+              "retrieval_scores": {
+                "lexical": 8.891674041748047
+              }
+            },
+            {
+              "path": "src/seraph/service.py",
+              "symbol": "find_dependencies",
+              "kind": "function",
+              "lines": [
+                148,
+                178
+              ],
+              "score": 5.7954,
+              "retrieval_scores": {
+                "lexical": 5.795374870300293
+              }
+            },
+            {
+              "path": "src/seraph/graph/builder.py",
+              "symbol": "Ref",
+              "kind": "class",
+              "lines": [
+                37,
+                50
+              ],
+              "score": 5.0851,
+              "retrieval_scores": {
+                "lexical": 5.085108757019043
+              }
+            },
+            {
+              "path": "src/seraph/service.py",
+              "symbol": "find_symbol",
+              "kind": "function",
+              "lines": [
+                135,
+                145
+              ],
+              "score": 5.0493,
+              "retrieval_scores": {
+                "lexical": 5.049319267272949
+              }
+            },
+            {
+              "path": "src/seraph/graph/traversal.py",
+              "symbol": "find_dependencies",
+              "kind": "function",
+              "lines": [
+                122,
+                145
+              ],
+              "score": 4.438,
+              "retrieval_scores": {
+                "lexical": 4.43799352645874
+              }
+            },
+            {
+              "path": "src/seraph/graph/traversal.py",
+              "symbol": "kinds_for",
+              "kind": "function",
+              "lines": [
+                39,
+                47
+              ],
+              "score": 4.0778,
+              "retrieval_scores": {
+                "lexical": 4.0778422355651855
+              }
+            },
+            {
+              "path": "src/seraph/service.py",
+              "symbol": "_search_intent",
+              "kind": "function",
+              "lines": [
+                252,
+                258
+              ],
+              "score": 3.9995,
+              "retrieval_scores": {
+                "lexical": 3.999462842941284
+              }
+            },
+            {
+              "path": "src/seraph/server.py",
+              "symbol": "find_symbol",
+              "kind": "function",
+              "lines": [
+                82,
+                89
+              ],
+              "score": 3.7971,
+              "retrieval_scores": {
+                "lexical": 3.7971348762512207
+              }
+            },
+            {
+              "path": "src/seraph/graph/builder.py",
+              "symbol": "_python_refs",
+              "kind": "function",
+              "lines": [
+                96,
+                130
+              ],
+              "score": 3.4503,
+              "retrieval_scores": {
+                "lexical": 3.4503395557403564
+              }
+            },
+            {
+              "path": "src/seraph/graph/traversal.py",
+              "symbol": "direction_for",
+              "kind": "function",
+              "lines": [
+                27,
+                36
+              ],
+              "score": 3.0282,
+              "retrieval_scores": {
+                "lexical": 3.0281553268432617
+              }
+            }
+          ]
+        },
+        {
+          "id": "graph-construction",
+          "query": "Which tests cover Python calls, imports, inheritance and references, and where is the graph builder?",
+          "expected": [
+            {
+              "path": "src/seraph/graph/builder.py",
+              "symbols": [
+                "build_graph",
+                "RepoGraph"
+              ]
+            },
+            {
+              "path": "tests/test_graph_builder.py",
+              "symbols": [
+                "test_python_calls_imports_inheritance_and_references"
+              ]
+            }
+          ],
+          "metrics": {
+            "hit@1": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.6131471927654584,
+            "noise@5": 0.8,
+            "first_relevant_rank": 1
+          },
+          "results": [
+            {
+              "path": "tests/test_graph_builder.py",
+              "symbol": "test_python_calls_imports_inheritance_and_references",
+              "kind": "function",
+              "lines": [
+                58,
+                77
+              ],
+              "score": 12.8296,
+              "retrieval_scores": {
+                "lexical": 12.829551696777344
+              }
+            },
+            {
+              "path": "tests/test_graph.py",
+              "symbol": "test_kinds",
+              "kind": "function",
+              "lines": [
+                33,
+                35
+              ],
+              "score": 6.6633,
+              "retrieval_scores": {
+                "lexical": 6.663305282592773
+              }
+            },
+            {
+              "path": "tests/test_graph_builder.py",
+              "symbol": "test_go_graph",
+              "kind": "function",
+              "lines": [
+                160,
+                174
+              ],
+              "score": 5.6122,
+              "retrieval_scores": {
+                "lexical": 5.6121697425842285
+              }
+            },
+            {
+              "path": "tests/test_graph_builder.py",
+              "symbol": "test_refs_of_unchanged_files_are_reused",
+              "kind": "function",
+              "lines": [
+                80,
+                91
+              ],
+              "score": 5.1037,
+              "retrieval_scores": {
+                "lexical": 5.10369873046875
+              }
+            },
+            {
+              "path": "tests/test_graph_builder.py",
+              "symbol": "test_typescript_graph",
+              "kind": "function",
+              "lines": [
+                141,
+                157
+              ],
+              "score": 5.0974,
+              "retrieval_scores": {
+                "lexical": 5.097400665283203
+              }
+            },
+            {
+              "path": "tests/test_graph_builder.py",
+              "symbol": "test_unknown_receivers_resolve_only_to_a_unique_method",
+              "kind": "function",
+              "lines": [
+                131,
+                138
+              ],
+              "score": 5.0314,
+              "retrieval_scores": {
+                "lexical": 5.031354904174805
+              }
+            },
+            {
+              "path": "tests/test_graph_builder.py",
+              "symbol": "test_refs_are_backfilled_for_commits_indexed_before_the_graph",
+              "kind": "function",
+              "lines": [
+                94,
+                102
+              ],
+              "score": 4.9458,
+              "retrieval_scores": {
+                "lexical": 4.945802688598633
+              }
+            },
+            {
+              "path": "tests/test_graph_builder.py",
+              "symbol": "edges_of",
+              "kind": "function",
+              "lines": [
+                54,
+                55
+              ],
+              "score": 4.3549,
+              "retrieval_scores": {
+                "lexical": 4.35490083694458
+              }
+            },
+            {
+              "path": "tests/test_contracts.py",
+              "symbol": "test_graph_neighbors_and_resolve",
+              "kind": "function",
+              "lines": [
+                16,
+                22
+              ],
+              "score": 4.0789,
+              "retrieval_scores": {
+                "lexical": 4.078914642333984
+              }
+            },
+            {
+              "path": "tests/test_graph.py",
+              "symbol": "test_dependency_chains",
+              "kind": "function",
+              "lines": [
+                50,
+                55
+              ],
+              "score": 3.9054,
+              "retrieval_scores": {
+                "lexical": 3.9054386615753174
+              }
+            }
+          ]
+        },
+        {
+          "id": "lexical-retrieval",
+          "query": "Where is the BM25 code search index built and queried, and which test checks identifier ranking?",
+          "expected": [
+            {
+              "path": "src/seraph/retrieval/lexical.py",
+              "symbols": [
+                "LexicalRetriever"
+              ]
+            },
+            {
+              "path": "tests/test_lexical.py",
+              "symbols": [
+                "test_bm25_ranks_identifier_match"
+              ]
+            }
+          ],
+          "metrics": {
+            "hit@1": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 0.6131471927654584,
+            "noise@5": 0.8,
+            "first_relevant_rank": 1
+          },
+          "results": [
+            {
+              "path": "tests/test_lexical.py",
+              "symbol": "test_bm25_ranks_identifier_match",
+              "kind": "function",
+              "lines": [
+                17,
+                31
+              ],
+              "score": 11.6483,
+              "retrieval_scores": {
+                "lexical": 11.64831829071045
+              }
+            },
+            {
+              "path": "tests/test_service.py",
+              "symbol": "test_retrieval_mode_reports_active_graph_and_reranker",
+              "kind": "function",
+              "lines": [
+                26,
+                32
+              ],
+              "score": 7.3315,
+              "retrieval_scores": {
+                "lexical": 7.33150053024292
+              }
+            },
+            {
+              "path": "tests/test_metrics.py",
+              "symbol": "test_mteb_search_protocol_adapter",
+              "kind": "function",
+              "lines": [
+                51,
+                72
+              ],
+              "score": 7.1148,
+              "retrieval_scores": {
+                "lexical": 7.114830493927002
+              }
+            },
+            {
+              "path": "tests/test_service.py",
+              "symbol": "test_change_context_keeps_search_evidence_when_compacting",
+              "kind": "function",
+              "lines": [
+                35,
+                69
+              ],
+              "score": 6.3245,
+              "retrieval_scores": {
+                "lexical": 6.324545383453369
+              }
+            },
+            {
+              "path": "tests/test_service.py",
+              "symbol": "test_explicit_search_intent_prioritizes_matching_results",
+              "kind": "function",
+              "lines": [
+                72,
+                84
+              ],
+              "score": 5.4554,
+              "retrieval_scores": {
+                "lexical": 5.455436706542969
+              }
+            },
+            {
+              "path": "tests/test_service.py",
+              "symbol": "test_history_search_collapses_identical_code_across_versions",
+              "kind": "function",
+              "lines": [
+                145,
+                156
+              ],
+              "score": 4.9818,
+              "retrieval_scores": {
+                "lexical": 4.981775760650635
+              }
+            },
+            {
+              "path": "tests/test_lineage.py",
+              "symbol": "changes",
+              "kind": "function",
+              "lines": [
+                48,
+                50
+              ],
+              "score": 4.9064,
+              "retrieval_scores": {
+                "lexical": 4.906418800354004
+              }
+            },
+            {
+              "path": "tests/test_smoke.py",
+              "symbol": "test_smoke_passes",
+              "kind": "function",
+              "lines": [
+                4,
+                6
+              ],
+              "score": 4.4772,
+              "retrieval_scores": {
+                "lexical": 4.4772114753723145
+              }
+            },
+            {
+              "path": "tests/test_service.py",
+              "symbol": "test_explicit_search_intent_ranks_tests_and_implementations",
+              "kind": "function",
+              "lines": [
+                14,
+                23
+              ],
+              "score": 4.3654,
+              "retrieval_scores": {
+                "lexical": 4.365353584289551
+              }
+            },
+            {
+              "path": "tests/test_repo_eval.py",
+              "symbol": "test_repo_eval_matches_path_and_optional_symbol_labels",
+              "kind": "function",
+              "lines": [
+                4,
+                8
+              ],
+              "score": 4.1716,
+              "retrieval_scores": {
+                "lexical": 4.171575546264648
+              }
+            }
+          ]
+        },
+        {
+          "id": "rank-fusion",
+          "query": "Where is reciprocal rank fusion implemented to merge multiple retrieval views?",
+          "expected": [
+            {
+              "path": "src/seraph/retrieval/fusion.py",
+              "symbols": [
+                "rrf",
+                "fuse"
+              ]
+            }
+          ],
+          "metrics": {
+            "hit@1": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.4306765580733931,
+            "noise@5": 0.6,
+            "first_relevant_rank": 1
+          },
+          "results": [
+            {
+              "path": "src/seraph/retrieval/fusion.py",
+              "symbol": "rrf",
+              "kind": "function",
+              "lines": [
+                35,
+                45
+              ],
+              "score": 10.0384,
+              "retrieval_scores": {
+                "lexical": 10.038385391235352
+              }
+            },
+            {
+              "path": "src/seraph/service.py",
+              "symbol": "_retrieval_mode",
+              "kind": "function",
+              "lines": [
+                279,
+                296
+              ],
+              "score": 5.8699,
+              "retrieval_scores": {
+                "lexical": 5.8699164390563965
+              }
+            },
+            {
+              "path": "src/seraph/types.py",
+              "symbol": "View",
+              "kind": "class",
+              "lines": [
+                43,
+                50
+              ],
+              "score": 5.1443,
+              "retrieval_scores": {
+                "lexical": 5.144272804260254
+              }
+            },
+            {
+              "path": "src/seraph/retrieval/fusion.py",
+              "symbol": "fuse",
+              "kind": "function",
+              "lines": [
+                74,
+                93
+              ],
+              "score": 4.8041,
+              "retrieval_scores": {
+                "lexical": 4.804061412811279
+              }
+            },
+            {
+              "path": "src/seraph/cli.py",
+              "symbol": "_render",
+              "kind": "function",
+              "lines": [
+                14,
+                32
+              ],
+              "score": 4.6781,
+              "retrieval_scores": {
+                "lexical": 4.678069114685059
+              }
+            },
+            {
+              "path": "src/seraph/context_tools.py",
+              "symbol": "_retrieval_mode",
+              "kind": "function",
+              "lines": [
+                128,
+                145
+              ],
+              "score": 4.6085,
+              "retrieval_scores": {
+                "lexical": 4.608476161956787
+              }
+            },
+            {
+              "path": "src/seraph/retrieval/dedup.py",
+              "symbol": "version_rank",
+              "kind": "function",
+              "lines": [
+                19,
+                23
+              ],
+              "score": 3.936,
+              "retrieval_scores": {
+                "lexical": 3.9360220432281494
+              }
+            },
+            {
+              "path": "src/seraph/config.py",
+              "symbol": "_deep_merge",
+              "kind": "function",
+              "lines": [
+                240,
+                244
+              ],
+              "score": 3.8065,
+              "retrieval_scores": {
+                "lexical": 3.8065030574798584
+              }
+            },
+            {
+              "path": "src/seraph/query/weights.py",
+              "symbol": "view_matrix",
+              "kind": "function",
+              "lines": [
+                77,
+                92
+              ],
+              "score": 3.6891,
+              "retrieval_scores": {
+                "lexical": 3.6891050338745117
+              }
+            },
+            {
+              "path": "src/seraph/evaluation/cli.py",
+              "symbol": "tune_adaptive",
+              "kind": "function",
+              "lines": [
+                492,
+                586
+              ],
+              "score": 3.6837,
+              "retrieval_scores": {
+                "lexical": 3.6837007999420166
+              }
+            }
+          ]
+        },
+        {
+          "id": "language-parsing",
+          "query": "Where does Seraph select the tree sitter grammar from a source file language?",
+          "expected": [
+            {
+              "path": "src/seraph/index.py",
+              "symbols": [
+                "_parser"
+              ]
+            }
+          ],
+          "metrics": {
+            "hit@1": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0,
+            "noise@5": 0.8,
+            "first_relevant_rank": 1
+          },
+          "results": [
+            {
+              "path": "src/seraph/index.py",
+              "symbol": "_parser",
+              "kind": "function",
+              "lines": [
+                136,
+                164
+              ],
+              "score": 14.2192,
+              "retrieval_scores": {
+                "lexical": 14.219162940979004
+              }
+            },
+            {
+              "path": "src/seraph/retrieval/structural.py",
+              "symbol": "_parser",
+              "kind": "function",
+              "lines": [
+                91,
+                96
+              ],
+              "score": 9.8105,
+              "retrieval_scores": {
+                "lexical": 9.810477256774902
+              }
+            },
+            {
+              "path": "src/seraph/index.py",
+              "symbol": "VersionedIndex",
+              "kind": "class",
+              "lines": [
+                287,
+                762
+              ],
+              "score": 6.4909,
+              "retrieval_scores": {
+                "lexical": 6.490877151489258
+              }
+            },
+            {
+              "path": "tests/test_lineage.py",
+              "symbol": "changes",
+              "kind": "function",
+              "lines": [
+                48,
+                50
+              ],
+              "score": 6.2383,
+              "retrieval_scores": {
+                "lexical": 6.2382917404174805
+              }
+            },
+            {
+              "path": "src/seraph/server.py",
+              "symbol": "get_working_tree_status",
+              "kind": "function",
+              "lines": [
+                126,
+                130
+              ],
+              "score": 5.0153,
+              "retrieval_scores": {
+                "lexical": 5.015289306640625
+              }
+            },
+            {
+              "path": "src/seraph/graph/builder.py",
+              "symbol": "extract_refs",
+              "kind": "function",
+              "lines": [
+                74,
+                83
+              ],
+              "score": 4.923,
+              "retrieval_scores": {
+                "lexical": 4.92298698425293
+              }
+            },
+            {
+              "path": "src/seraph/working_tree.py",
+              "symbol": "snapshot",
+              "kind": "function",
+              "lines": [
+                30,
+                74
+              ],
+              "score": 4.722,
+              "retrieval_scores": {
+                "lexical": 4.722018718719482
+              }
+            },
+            {
+              "path": "tests/test_graph_builder.py",
+              "symbol": "test_typescript_graph",
+              "kind": "function",
+              "lines": [
+                141,
+                157
+              ],
+              "score": 4.7036,
+              "retrieval_scores": {
+                "lexical": 4.703601360321045
+              }
+            },
+            {
+              "path": "src/seraph/index.py",
+              "symbol": "_tree_chunks",
+              "kind": "function",
+              "lines": [
+                214,
+                278
+              ],
+              "score": 4.2301,
+              "retrieval_scores": {
+                "lexical": 4.230136871337891
+              }
+            },
+            {
+              "path": "src/seraph/graph/builder.py",
+              "symbol": "_tree_refs",
+              "kind": "function",
+              "lines": [
+                162,
+                285
+              ],
+              "score": 3.648,
+              "retrieval_scores": {
+                "lexical": 3.6479573249816895
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
